@@ -123,7 +123,6 @@ W.on('sell', function(src, shown)
     if back > 0 then core:AddMoney(src, 'bank', back, 'refund:importexport') end
     if safe > 0 then core:AddMoney(src, 'bank', safe, 'transfer:importexport_safe') end
     W.log(Config.LogOwner, 'sold', src, 'Import and export company sold', 'alert', { { name = 'Returned', value = '$' .. back }, { name = 'Safe', value = '$' .. safe } })
-    for _, id in ipairs(GetPlayers()) do W.sendMine(tonumber(id)) end
     return { ok = true, close = true, msg = 'sold', args = { back + safe } }
 end)
 

@@ -52,3 +52,8 @@ Channel `importexport`: `set rsg_webhook_importexport "https://discord.com/api/w
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
+
+## 1.0.1: fixes
+- When a character is deleted, what they ordered for a business still arrives (before, the money of the business was lost), and goods of their own order that were already on the road go back into the stock.
+- The daily limits stay counted when the company is sold or taken back.
+- Everybody's map is updated when the company loses its owner.

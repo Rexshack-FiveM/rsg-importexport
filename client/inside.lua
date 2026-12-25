@@ -145,8 +145,6 @@ AddEventHandler('onResourceStop', function(res)
     reset()
     if not was then return end
     FreezeEntityPosition(PlayerPedId(), false)
-    if was then
-        SetEntityCoordsNoOffset(PlayerPedId(), Places.outside.x, Places.outside.y, Places.outside.z + 1.0, false, false, false)
-        DoScreenFadeIn(0)
-    end
+    SetEntityCoordsNoOffset(PlayerPedId(), Places.outside.x, Places.outside.y, Places.outside.z + 1.0, false, false, false)
+    DoScreenFadeIn(0)
 end)

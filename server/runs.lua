@@ -6,7 +6,7 @@ local nextId = 0
 
 local function remove(ent) if ent and DoesEntityExist(ent) then DeleteEntity(ent) end end
 local function out(o) return o.kind == 'order' or o.kind == 'export' end
-local function current(r, o) return W.orders[o.id] == o end -- a deleted character's order is gone
+local function current(o) return W.orders[o.id] == o end -- a deleted character's order is gone
 function W.running() return next(runs) ~= nil or next(making) ~= nil end
 function W.myRun(cid) return runs[cid] and { left = #runs[cid].stops - runs[cid].at + 1 } or nil end
 
@@ -23,7 +23,7 @@ local function endRun(r, reason, lost, now)
     if runs[r.cid] ~= r then return end
     runs[r.cid] = nil
     for _, o in ipairs(r.jobs) do
-        if current(r, o) and o.status == 'road' then
+        if current(o) and o.status == 'road' then
             if out(o) then
                 if not lost then W.add(W.d.stock, o.item, o.amount) end
                 W.set(o, 'open')
@@ -201,11 +201,11 @@ end
 -- The last crate of a stop was carried.
 local function stopDone(r, s)
     if s.job and s.act == 'put' then
-        if current(r, s.job) and s.job.status == 'road' then W.complete(s.job, r.name) r.did = r.did + 1 end
+        if current(s.job) and s.job.status == 'road' then W.complete(s.job, r.name) r.did = r.did + 1 end
     elseif s.job then r.picked[s.job.id] = true
     elseif s.act == 'put' then -- in the warehouse
         for _, o in ipairs(r.jobs) do
-            if r.picked[o.id] and current(r, o) and o.status == 'road' then W.complete(o, r.name) r.did = r.did + 1 end
+            if r.picked[o.id] and current(o) and o.status == 'road' then W.complete(o, r.name) r.did = r.did + 1 end
         end
         W.sync()
     end

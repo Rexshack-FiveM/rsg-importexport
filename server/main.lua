@@ -161,15 +161,15 @@ end
 function W.release()
     if not W.owned() then return false end
     W.endRuns()
-    local old = W.owner
-    if MySQL.update.await("UPDATE rsg_importexport SET owner = '', owner_name = '', price = 0, data = ? WHERE id = 1 AND owner = ?", { json.encode(fresh()), old }) ~= 1 then return false end
-    local people = W.teamList()
+    local old, d = W.owner, fresh()
+    d.days = W.d.days -- the daily limits stay counted
+    if MySQL.update.await("UPDATE rsg_importexport SET owner = '', owner_name = '', price = 0, data = ? WHERE id = 1 AND owner = ?", { json.encode(d), old }) ~= 1 then return false end
     for src in pairs(W.inside) do W.leave(src) end
-    W.owner, W.ownerName, W.price, W.team, W.d = '', '', 0, {}, fresh()
+    W.owner, W.ownerName, W.price, W.team, W.d = '', '', 0, {}, d
     W.closeOrders()
     MySQL.update('DELETE FROM rsg_importexport_team')
     MySQL.update('DELETE FROM rsg_importexport_log')
-    for _, src in ipairs(people) do W.sendMine(src) end
+    for _, id in ipairs(GetPlayers()) do W.sendMine(tonumber(id)) end -- the desk is for sale again on every map
     return true
 end
 

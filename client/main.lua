@@ -100,7 +100,6 @@ local function drop(list, k)
     list[k] = nil
 end
 
-
 RegisterNetEvent('rsg-importexport:client:mine', function(m)
     C.role, C.owned = m.role, m.owned
     for k in pairs(blips) do drop(blips, k) end

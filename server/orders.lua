@@ -320,14 +320,19 @@ function W.closeOrders()
         if o.kind == 'order' then W.refund(o) elseif o.kind == 'offer' then W.goodsBack(o) else W.drop(o) end
     end
 end
--- A character was deleted.
+-- A character was deleted. What they ordered for a business stays: it is the money of the business.
 function W.forget(cid)
-    for _, o in ipairs(W.list(function(o) return o.cid == cid end)) do
-        if o.kind == 'order' then W.ledger(-o.price, 'business:importexport_lost')
+    for _, o in ipairs(W.list(function(o) return o.cid == cid and o.business == '' end)) do
+        if o.kind == 'order' then
+            W.ledger(-o.price, 'business:importexport_lost')
+            if o.status == 'road' or o.status == 'npc' then W.add(W.d.stock, o.item, o.amount) end -- had left the stock already
         elseif o.status == 'open' or o.status == 'npc' or o.status == 'road' then W.d.safe = W.d.safe + o.price
         elseif o.status == 'pay' then W.ledger(-o.price, 'business:importexport_lost') end
         W.drop(o)
     end
+    for _, o in pairs(orders) do if o.cid == cid then o.cid = '' end end
+    MySQL.update("UPDATE rsg_importexport_orders SET citizenid = '' WHERE citizenid = ?", { cid })
+    if W.ready then W.save() W.sync() end -- not before the saved state is read
     lockers[cid] = nil
     MySQL.update('DELETE FROM rsg_importexport_lockers WHERE citizenid = ?', { cid })
 end
