@@ -94,7 +94,7 @@ W.on('buy', function(src, shown)
     local ok, n = pcall(MySQL.update.await, "UPDATE rsg_importexport SET owner = ?, owner_name = ?, price = ?, data = ? WHERE id = 1 AND owner = ''", { cid, name, price, json.encode(d) })
     trading = false
     if not ok or n ~= 1 then
-        core:AddMoney(src, 'bank', price, 'refund:importexport')
+        core:PayCharacter(cid, 'bank', price, 'refund:importexport')
         return fail('err_generic')
     end
     W.owner, W.ownerName, W.price, W.d = cid, name, price, d
@@ -120,8 +120,8 @@ W.on('sell', function(src, shown)
         W.d.safe = W.d.safe + safe
         return fail('err_generic')
     end
-    if back > 0 then core:AddMoney(src, 'bank', back, 'refund:importexport') end
-    if safe > 0 then core:AddMoney(src, 'bank', safe, 'transfer:importexport_safe') end
+    if back > 0 then core:PayCharacter(cid, 'bank', back, 'refund:importexport') end
+    if safe > 0 then core:PayCharacter(cid, 'bank', safe, 'transfer:importexport_safe') end
     W.log(Config.LogOwner, 'sold', src, 'Import and export company sold', 'alert', { { name = 'Returned', value = '$' .. back }, { name = 'Safe', value = '$' .. safe } })
     return { ok = true, close = true, msg = 'sold', args = { back + safe } }
 end)

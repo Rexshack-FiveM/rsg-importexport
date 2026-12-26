@@ -57,3 +57,7 @@ Channel `importexport`: `set rsg_webhook_importexport "https://discord.com/api/w
 - When a character is deleted, what they ordered for a business still arrives (before, the money of the business was lost), and goods of their own order that were already on the road go back into the stock.
 - The daily limits stay counted when the company is sold or taken back.
 - Everybody's map is updated when the company loses its owner.
+
+## 1.0.2: fixes
+- The money of a sale or a refund is no longer lost when the owner leaves the server at that moment. Needs rsg-core 2.24.0.
+- Unused code is gone. Nothing works differently.

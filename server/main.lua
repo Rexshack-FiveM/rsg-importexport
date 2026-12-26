@@ -104,7 +104,6 @@ function W.day(name)
     if type(t) ~= 'table' or t.date ~= today then t = { date = today, n = {} } W.d.days[name] = t end
     return t.n
 end
-function W.total(list) local n = 0 for _, v in pairs(list) do n = n + v end return n end
 function W.add(list, item, n)
     local v = (list[item] or 0) + n
     list[item] = v ~= 0 and v or nil
