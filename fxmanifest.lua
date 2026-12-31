@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 name 'rsg-importexport'
 author 'RexShack'
-version '1.0.2'
+version '1.1.0'
 repository 'https://github.com/Rexshack-FiveM/rsg-importexport'
 description 'RSG import and export company for FiveM for GTA V Enhanced: one player owned company sells, buys, imports and exports goods, and its drivers deliver and collect every order'
 shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua', 'shared/places.lua' }

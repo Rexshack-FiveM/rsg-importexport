@@ -95,6 +95,10 @@ local function blip(at, look, text, short)
     EndTextCommandSetBlipName(b)
     return b
 end
+-- The name on the map of a business with an owner.
+local function named(label, owner)
+    return Config.BlipOwner and owner and Config.BlipOwner:format(label, (owner:gsub('~', ''))) or label
+end
 local function drop(list, k)
     if list[k] and DoesBlipExist(list[k]) then RemoveBlip(list[k]) end
     list[k] = nil
@@ -105,7 +109,7 @@ RegisterNetEvent('rsg-importexport:client:mine', function(m)
     for k in pairs(blips) do drop(blips, k) end
     if m.owned == nil then return end -- back at the character screen
     local B = Config.Blips
-    if B.company then blips.company = blip(Places.door, B.company, L(C.owned and 'company_name' or 'blip_sale'), true) end
+    if B.company then blips.company = blip(Places.door, B.company, C.owned and named(L('company_name'), m.owner) or L('blip_sale'), true) end
     if B.locker and C.owned then for _, p in ipairs(Lockers) do blips[p.key] = blip(p.at, B.locker, L('locker'), true) end end
 end)
 

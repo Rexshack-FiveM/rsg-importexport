@@ -91,6 +91,7 @@ Config.Blips = {             -- false for none
     company = { sprite = 473, colour = 3, scale = 0.8 }, -- everybody sees it, it is where the front desk is
     locker = { sprite = 478, colour = 0, scale = 0.6 },
 }
+Config.BlipOwner = '%s (%s)' -- name on the map once it has an owner: the business, then the owner. false leaves the owner out
 
 Config.LogRows = 30          -- lines of history on the page
 Config.LogKeepDays = 30

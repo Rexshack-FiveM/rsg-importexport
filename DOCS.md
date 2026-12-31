@@ -1,6 +1,6 @@
 # rsg-importexport documentation
 
-Version 1.0.1, for FiveM for GTA V Enhanced. Not tested on a live server.
+Version 1.1.0, for FiveM for GTA V Enhanced. Not tested on a live server.
 
 ## Overview
 | File | What it does |
@@ -90,6 +90,9 @@ Nightclubs and rsg-mechanic keep no stock, so there is nothing to supply. Pelts 
 ## Discord log
 Uses the shared webhook system of rsg-core, channel `importexport`. Set `set rsg_webhook_importexport "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Logged: buying, selling, upgrades and team (`Config.LogOwner`), the safe and imports (`Config.LogMoney`), orders and offers (`Config.LogOrders`), vans sent, finished and wrecked (`Config.LogRuns`) and the staff command (`Config.LogAdmin`).
+
+## Owner on the map (1.1.0)
+The icon on the map shows who owns the business: Import and export company (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. `Config.BlipOwner` sets how it is written; `false` leaves the owner out. The server sends the name saved with the purchase (`owner_name`). Not tested in game yet.
 
 ## Support
 - https://buymeacoffee.com/rexshack
