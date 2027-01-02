@@ -1,6 +1,6 @@
 # rsg-importexport documentation
 
-Version 1.1.0, for FiveM for GTA V Enhanced. Not tested on a live server.
+Version 1.1.1, for FiveM for GTA V Enhanced. Not tested on a live server.
 
 ## Overview
 | File | What it does |
@@ -93,6 +93,9 @@ Logged: buying, selling, upgrades and team (`Config.LogOwner`), the safe and imp
 
 ## Owner on the map (1.1.0)
 The icon on the map shows who owns the business: Import and export company (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. `Config.BlipOwner` sets how it is written; `false` leaves the owner out. The server sends the name saved with the purchase (`owner_name`). Not tested in game yet.
+
+## 1.1.1: fixes
+- The price of an order is paid back to the right character when the order could not be saved and the customer left meanwhile.
 
 ## Support
 - https://buymeacoffee.com/rexshack

@@ -52,6 +52,9 @@ Channel `importexport`: `set rsg_webhook_importexport "https://discord.com/api/w
 ## 1.1.0: the owner on the map
 The icon on the map shows who owns the business: Import and export company (Mia Jones). It changes for everybody online as soon as it is bought, sold or taken back. `Config.BlipOwner` sets how it is written; `false` leaves the owner out.
 
+## 1.1.1: fixes
+- The price of an order is paid back to the right character when the order could not be saved and the customer left meanwhile.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

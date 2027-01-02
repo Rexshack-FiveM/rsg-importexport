@@ -65,7 +65,7 @@ W.on('order', function(src, target, item, n, point, shown)
     elseif not core:RemoveMoney(src, 'bank', price, 'transfer:importexport') then return fail('err_bank') end
     local o = W.newOrder({ kind = 'order', status = 'open', cid = cid, name = W.nameOf(src), business = target, item = item, amount = n, price = price, point = target == '' and point or '' })
     if not o then
-        if target ~= '' then W.business(target, 'SupplyBack', price) else core:AddMoney(src, 'bank', price, 'transfer:importexport_back') end
+        if target ~= '' then W.business(target, 'SupplyBack', price) else core:PayCharacter(cid, 'bank', price, 'transfer:importexport_back') end
         return fail('err_generic')
     end
     W.tell('new_order', 'info', W.label(item), n)
